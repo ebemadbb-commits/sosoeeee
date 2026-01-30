@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>سوستي</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  color:#fff;
+  font-family:'Cairo',Arial,sans-serif;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.5s ease;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+h1,h2,p{margin:10px 0}
+
+button{
+  margin:15px;
+  padding:14px 36px;
+  font-size:22px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff4f9a,#ff85c1);
+  color:white;
+  box-shadow:0 0 20px rgba(255,79,154,.5);
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.hearts span{
+  position:fixed;
+  bottom:-40px;
+  font-size:24px;
+  animation:float linear infinite;
+  opacity:.9;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+.poem{
+  white-space:pre-line;
+  line-height:1.9;
+  font-size:18px;
+  color:#ffb3c9;
+}
+
+.love-text{
+  white-space:pre-line;
+  font-size:20px;
+  line-height:2;
+  color:#ffd6e7;
+}
+
+.final{
+  font-size:60px;
+  color:#ff6fb7;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- مؤثرات -->
+<div class="hearts" id="effects"></div>
+
+<!-- الصفحة 1 -->
+<div class="page active" id="page1">
+  <h1>🎀</h1>
+  <h2>اشتقتيلي؟</h2>
+  <div>
+    <button onclick="noLove()">لا</button>
+    <button onclick="yesLove()">نعم</button>
+  </div>
+</div>
+
+<!-- لا -->
+<div class="page" id="pageNo">
+  <div class="poem">
+😔💔 💔 💔😔
+
+منو مشكل💔😔   </div>
+</div>
+
+<!-- نعم -->
+<div class="page" id="pageYes">
+  <div class="love-text">
+و انا اشتقتلك يا سوستي  
+انا بشتاقلك بهدوء  
+شوق ما بيوجع بس دايمًا حاضر  
+
+بحبك حب مريح  
+ما فيه ضغط ولا طلبات  
+حب صادق طالع من قلبي  
+
+وجودك بحياتي احلى شعور  
+ولما تغيبي بحس بشي ناقص  
+وبشتاقلك كثير  
+
+مشاعري ناحيتك ثابتة  
+وما بتتغير  
+أنا معك لأن قلبي مرتاح  
+وبحبك لأنك إنتِ وبس
+  </div>
+</div>
+
+<!-- الصفحة الأخيرة -->
+<div class="page" id="pageFinal">
+  <div class="final">بحبك يا سوستي ❤️</div>
+</div>
+
+<script>
+function hearts(type){
+  setInterval(()=>{
+    const s=document.createElement("span");
+    s.innerHTML=type;
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(4+Math.random()*3)+"s";
+    document.getElementById("effects").appendChild(s);
+    setTimeout(()=>s.remove(),7000);
+  },300);
+}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function yesLove(){
+  show("pageNo");
+  hearts("❤️");
+}
+
+function yesLove(){
+  show("pageYes");
+  hearts("❤️");
+  setTimeout(()=>{
+    show("pageFinal");
+    hearts("❤️");
+  },20000);
+}
+</script>
+
+</body>
+</html>
